@@ -9,3 +9,7 @@
 - `io.flowaudit.cli`: Command-line entry point, argument parsing, and output formatting.
 
 ## Architectural Decision Records (ADRs)
+
+### ADR-001: Immutable domain records and `BigDecimal`
+
+Core types in `io.flowaudit.domain` are modeled as Java records with invariant checks in compact constructors so they stay immutable and independent of any specific venue's wire format. Prices and sizes use `BigDecimal` instead of `double` to avoid floating-point rounding errors in notional values, spreads, and midpoints.

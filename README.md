@@ -2,6 +2,19 @@
 
 Event-market microstructure and trade-flow forensics engine in Java.
 
+## Status
+
+Work in progress. Done so far:
+
+- [x] Domain model (markets, trades, order books)
+- [x] In-memory storage
+- [x] Trade flow metrics (buy/sell volume, order flow imbalance, VWAP, time windows)
+- [ ] Order book metrics (spread, depth imbalance)
+- [ ] Anomaly detection (volume spikes, large trades)
+- [ ] Venue API client
+- [ ] Persistent storage
+- [ ] CLI
+
 ## Prerequisites
 
 - Java 25+

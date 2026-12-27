@@ -9,7 +9,8 @@ Work in progress. Done so far:
 - [x] Domain model (markets, trades, order books)
 - [x] In-memory storage
 - [x] Trade flow metrics (buy/sell volume, order flow imbalance, VWAP, time windows)
-- [ ] Order book metrics (spread, depth imbalance)
+- [x] Order book depth imbalance
+- [ ] Order book spread stats (avg / max spread)
 - [ ] Anomaly detection (volume spikes, large trades)
 - [ ] Venue API client
 - [ ] Persistent storage

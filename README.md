@@ -10,8 +10,8 @@ Work in progress. Done so far:
 - [x] In-memory storage
 - [x] Trade flow metrics (buy/sell volume, order flow imbalance, VWAP, time windows)
 - [x] Order book depth imbalance
-- [ ] Order book spread stats (avg / max spread)
-- [ ] Anomaly detection (volume spikes, large trades)
+- [x] Order book spread stats (avg / max spread)
+- [x] Anomaly detection (volume spikes, large trades)
 - [ ] Venue API client
 - [ ] Persistent storage
 - [ ] CLI

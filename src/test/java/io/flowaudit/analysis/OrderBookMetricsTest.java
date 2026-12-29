@@ -12,6 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class OrderBookMetricsTest {
 
@@ -52,9 +53,51 @@ class OrderBookMetricsTest {
     }
 
     @Test
+    void spreadStatsComputesMinMaxAvgAndSkipsOneSidedBooks() {
+        // spreads: 0.02, 0.06, 0.04 -> avg = 0.04; one-sided book should be ignored
+        List<OrderBookSnapshot> snapshots = List.of(
+                book(List.of(level("0.49", "10")), List.of(level("0.51", "10"))),
+                book(List.of(level("0.47", "10")), List.of(level("0.53", "10"))),
+                book(List.of(level("0.48", "10")), List.of()),
+                book(List.of(level("0.48", "10")), List.of(level("0.52", "10")))
+        );
+
+        SpreadStats stats = OrderBookMetrics.spreadStats(snapshots).orElseThrow();
+
+        assertEquals(3, stats.sampleCount());
+        assertEquals(0, stats.crossedCount());
+        assertEquals(0, new BigDecimal("0.02").compareTo(stats.minSpread()));
+        assertEquals(0, new BigDecimal("0.06").compareTo(stats.maxSpread()));
+        assertEquals(0, new BigDecimal("0.04").compareTo(stats.averageSpread()));
+    }
+
+    @Test
+    void spreadStatsCountsCrossedBooks() {
+        List<OrderBookSnapshot> snapshots = List.of(
+                book(List.of(level("0.52", "10")), List.of(level("0.50", "10"))), // -0.02
+                book(List.of(level("0.48", "10")), List.of(level("0.52", "10")))  //  0.04
+        );
+
+        SpreadStats stats = OrderBookMetrics.spreadStats(snapshots).orElseThrow();
+
+        assertEquals(2, stats.sampleCount());
+        assertEquals(1, stats.crossedCount());
+        assertEquals(0, new BigDecimal("-0.02").compareTo(stats.minSpread()));
+        assertEquals(0, new BigDecimal("0.04").compareTo(stats.maxSpread()));
+        assertEquals(0, new BigDecimal("0.01").compareTo(stats.averageSpread()));
+    }
+
+    @Test
+    void spreadStatsEmptyWhenNoUsableSnapshots() {
+        assertTrue(OrderBookMetrics.spreadStats(List.of()).isEmpty());
+        assertTrue(OrderBookMetrics.spreadStats(List.of(book(List.of(level("0.40", "5")), List.of()))).isEmpty());
+    }
+
+    @Test
     void rejectsBadArguments() {
         assertThrows(NullPointerException.class, () -> OrderBookMetrics.depthImbalance(null, 1));
         assertThrows(IllegalArgumentException.class,
                 () -> OrderBookMetrics.depthImbalance(book(List.of(), List.of()), 0));
+        assertThrows(NullPointerException.class, () -> OrderBookMetrics.spreadStats(null));
     }
 }

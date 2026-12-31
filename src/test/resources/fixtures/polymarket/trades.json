@@ -1,0 +1,20 @@
+[
+  {
+    "transactionHash": "0xtx001",
+    "conditionId": "0xabc123",
+    "side": "BUY",
+    "outcome": "Yes",
+    "price": 0.62,
+    "size": 150.5,
+    "timestamp": 1766224800
+  },
+  {
+    "id": "trade-2",
+    "conditionId": "0xabc123",
+    "side": "SELL",
+    "outcome": "No",
+    "price": "0.38",
+    "size": "40",
+    "timestamp": "2026-12-20T10:05:00Z"
+  }
+]

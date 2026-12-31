@@ -1,0 +1,15 @@
+{
+  "market": "0xabc123",
+  "asset_id": "tok-yes-1",
+  "timestamp": "1766224800000",
+  "bids": [
+    { "price": "0.45", "size": "50" },
+    { "price": "0.48", "size": "70" },
+    { "price": "0.48", "size": "30" },
+    { "price": "0.40", "size": "0" }
+  ],
+  "asks": [
+    { "price": "0.55", "size": "40" },
+    { "price": "0.52", "size": "80" }
+  ]
+}

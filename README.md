@@ -12,7 +12,7 @@ Work in progress. Done so far:
 - [x] Order book depth imbalance
 - [x] Order book spread stats (avg / max spread)
 - [x] Anomaly detection (volume spikes, large trades)
-- [ ] Venue API client
+- [x] Venue API client (Polymarket Gamma / Data / CLOB)
 - [ ] Persistent storage
 - [ ] CLI
 

@@ -17,3 +17,7 @@ Core types in `io.flowaudit.domain` are modeled as Java records with invariant c
 ### ADR-002: Trade side means aggressor side
 
 For trade-flow metrics, `Trade.side()` is treated as the side of the aggressor (the order that crossed the spread). So `BUY` counts as buying pressure and `SELL` as selling pressure. Order flow imbalance is `(buy - sell) / (buy + sell)` and VWAP is `sum(price * size) / sum(size)`. Both return a neutral value / empty result when there is no volume instead of dividing by zero. TODO: check what each venue actually reports as side once the clients exist.
+
+### ADR-003: Thin `HttpTransport` seam and client-side normalization
+
+Venue clients take a tiny `HttpTransport` functional interface (defaulting to `java.net.http.HttpClient`) so unit tests can replay saved JSON fixtures offline without spinning up sockets or adding mocking libraries. Venue-specific quirks—like Polymarket's stringified `clobTokenIds`, unsorted order book levels, and zero-size entries—are normalized inside `io.flowaudit.client` so the domain layer stays strict.

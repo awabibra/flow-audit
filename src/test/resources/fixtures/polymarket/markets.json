@@ -1,0 +1,19 @@
+[
+  {
+    "id": "512001",
+    "conditionId": "0xabc123",
+    "question": "Will the Fed cut rates at the next meeting?",
+    "active": true,
+    "closed": false,
+    "clobTokenIds": "[\"tok-yes-1\", \"tok-no-1\"]"
+  },
+  {
+    "id": "512002",
+    "conditionId": "0xdef456",
+    "question": "Will Team A win the final?",
+    "active": false,
+    "closed": true,
+    "umaResolutionStatus": "resolved",
+    "clobTokenIds": ["tok-yes-2", "tok-no-2"]
+  }
+]
